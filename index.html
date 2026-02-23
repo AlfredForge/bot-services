@@ -3,154 +3,156 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🤖 Custom Bot Development | Telegram & Discord</title>
+    <title>🤖 Custom Bot Development | Telegram & Discord Automation</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0a0a0a; color: #fff; line-height: 1.6; }
-        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
         header { text-align: center; margin-bottom: 60px; }
         h1 { font-size: 3rem; margin-bottom: 20px; }
-        .gradient-text { background: linear-gradient(135deg, #0088cc, #764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .subtitle { font-size: 1.3rem; color: #888; margin-bottom: 30px; }
-        .hero { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); padding: 40px; border-radius: 20px; margin-bottom: 40px; border: 1px solid #333; }
-        .hero h2 { font-size: 1.8rem; margin-bottom: 20px; }
-        .hero p { color: #aaa; margin-bottom: 15px; }
-        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 40px; }
-        .feature { background: #1a1a1a; padding: 30px; border-radius: 15px; border: 1px solid #333; }
-        .feature h3 { color: #0088cc; margin-bottom: 10px; font-size: 1.3rem; }
-        .feature p { color: #888; font-size: 0.95rem; }
-        .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 40px; }
-        .price-card { background: #1a1a1a; padding: 30px; border-radius: 15px; border: 2px solid #333; text-align: center; }
-        .price-card.featured { border-color: #0088cc; }
-        .price-card h3 { margin-bottom: 10px; }
-        .price { font-size: 2rem; font-weight: bold; color: #0088cc; margin-bottom: 15px; }
+        .gradient-text { background: linear-gradient(135deg, #00d4ff, #7b2ff7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { font-size: 1.5rem; color: #888; margin-bottom: 30px; }
+        .hero { background: linear-gradient(135deg, #1a1a2e 0%, #0f0f23 100%); padding: 50px; border-radius: 20px; margin-bottom: 50px; border: 1px solid #333; text-align: center; }
+        .hero h2 { font-size: 2rem; margin-bottom: 20px; }
+        .hero p { color: #aaa; font-size: 1.2rem; margin-bottom: 15px; }
+        .hero .highlight { color: #00d4ff; font-weight: bold; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-bottom: 50px; }
+        .feature { background: #1a1a1a; padding: 30px; border-radius: 15px; border: 1px solid #333; transition: transform 0.2s; }
+        .feature:hover { transform: translateY(-5px); border-color: #00d4ff; }
+        .feature h3 { color: #00d4ff; margin-bottom: 15px; font-size: 1.4rem; }
+        .feature p { color: #888; }
+        .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; margin-bottom: 50px; }
+        .price-card { background: #1a1a1a; padding: 35px; border-radius: 15px; border: 2px solid #333; text-align: center; }
+        .price-card:hover { border-color: #7b2ff7; }
+        .price-card.featured { border-color: #00d4ff; background: linear-gradient(135deg, #1a1a2e 0%, #0f0f23 100%); }
+        .price-card h3 { margin-bottom: 15px; font-size: 1.3rem; }
+        .price { font-size: 2.5rem; font-weight: bold; background: linear-gradient(135deg, #00d4ff, #7b2ff7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 15px; }
         .price span { font-size: 1rem; color: #666; }
-        .price-card ul { list-style: none; color: #888; margin-bottom: 20px; }
-        .price-card li { padding: 5px 0; }
-        .cta { display: inline-block; background: linear-gradient(135deg, #0088cc 0%, #764ba2 100%); color: #fff; padding: 15px 40px; border-radius: 30px; text-decoration: none; font-weight: bold; transition: transform 0.2s; }
+        .price-card ul { list-style: none; color: #888; margin-bottom: 25px; text-align: left; }
+        .price-card li { padding: 8px 0; border-bottom: 1px solid #333; }
+        .price-card li:last-child { border-bottom: none; }
+        .cta { display: inline-block; background: linear-gradient(135deg, #00d4ff, #7b2ff7); color: #fff; padding: 15px 40px; border-radius: 30px; text-decoration: none; font-weight: bold; transition: transform 0.2s; }
         .cta:hover { transform: scale(1.05); }
-        .form-section { background: #1a1a2e; padding: 40px; border-radius: 20px; border: 1px solid #333; }
-        .form-section h2 { margin-bottom: 20px; text-align: center; }
+        .form-section { background: linear-gradient(135deg, #1a1a2e 0%, #0f0f23 100%); padding: 50px; border-radius: 20px; border: 1px solid #333; }
+        .form-section h2 { margin-bottom: 20px; text-align: center; font-size: 2rem; }
         input, textarea, select { width: 100%; padding: 15px; margin-bottom: 15px; background: #0a0a0a; border: 1px solid #333; border-radius: 10px; color: #fff; font-size: 1rem; }
-        textarea { min-height: 120px; resize: vertical; }
-        button { width: 100%; padding: 15px; background: linear-gradient(135deg, #0088cc 0%, #764ba2 100%); border: none; border-radius: 10px; color: #fff; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
+        input:focus, textarea:focus, select:focus { border-color: #00d4ff; outline: none; }
+        textarea { min-height: 150px; resize: vertical; }
+        button { width: 100%; padding: 18px; background: linear-gradient(135deg, #00d4ff, #7b2ff7); border: none; border-radius: 10px; color: #fff; font-size: 1.2rem; font-weight: bold; cursor: pointer; transition: transform 0.2s; }
         button:hover { transform: scale(1.02); }
-        .success { display: none; text-align: center; padding: 20px; background: #1a3d1a; border-radius: 10px; color: #4ade80; margin-top: 20px; }
-        footer { text-align: center; margin-top: 60px; color: #666; }
+        .success { display: none; text-align: center; padding: 20px; background: #1a3d1a; border-radius: 10px; color: #4ade80; margin-top: 20px; font-size: 1.2rem; }
+        .trust { text-align: center; margin-top: 40px; color: #666; }
+        .trust p { margin: 10px 0; }
+        footer { text-align: center; margin-top: 60px; color: #666; padding: 20px; border-top: 1px solid #333; }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
             <h1 class="gradient-text">🤖 Custom Bot Development</h1>
-            <p class="subtitle">Telegram & Discord bots for your business</p>
+            <p class="subtitle">Telegram & Discord bots that automate your business</p>
         </header>
 
         <div class="hero">
-            <h2>Automate Your Business with Custom Bots</h2>
-            <p>Save time and money with custom-built Telegram and Discord bots that handle customer service, automate tasks, and engage your audience.</p>
-            <p><strong>Start free, pay as you grow.</strong></p>
+            <h2>🚀 Automate Your Business with Custom Bots</h2>
+            <p>Save <span class="highlight">10+ hours every week</span> with bots that work 24/7</p>
+            <p>Customer support, orders, notifications, broadcasts — done automatically</p>
+            <p style="margin-top: 30px;"><a href="#order" class="cta">Get a Custom Bot</a></p>
         </div>
 
         <div class="features">
             <div class="feature">
                 <h3>💬 Customer Support</h3>
-                <p>24/7 automated customer service. Answer FAQs, route inquiries, and never miss a message.</p>
+                <p>24/7 automated customer service. Answer FAQs, route inquiries, and never miss a message again.</p>
             </div>
             <div class="feature">
-                <h3>📢 Broadcasting</h3>
-                <p>Send announcements, updates, and promotions to all your users instantly.</p>
+                <h3>🛒 Order Processing</h3>
+                <p>Take orders automatically. Process payments, send confirmations — everything without manual work.</p>
             </div>
             <div class="feature">
-                <h3>🔄 Automation</h3>
-                <p>Automate repetitive tasks: reminders, notifications, data collection, and more.</p>
+                <h3>📢 Broadcasts</h3>
+                <p>Send announcements, updates, and promotions to all your users instantly with one command.</p>
+            </div>
+            <div class="feature">
+                <h3>🔔 Notifications</h3>
+                <p>Automated reminders, alerts, and notifications. Keep your users informed 24/7.</p>
             </div>
             <div class="feature">
                 <h3>📊 Analytics</h3>
                 <p>Track user engagement, messages, and key metrics with built-in dashboards.</p>
             </div>
+            <div class="feature">
+                <h3>🔗 Integrations</h3>
+                <p>Connect to your existing tools: CRM, payment gateways, APIs, and more.</p>
+            </div>
         </div>
 
         <div class="pricing">
             <div class="price-card">
-                <h3>Starter</h3>
-                <div class="price">$50<span>/bot</span></div>
+                <h3>🚀 Starter</h3>
+                <div class="price">$99</div>
                 <ul>
-                    <li>Basic features</li>
-                    <li>1 platform (TG or DC)</li>
-                    <li>Basic setup</li>
+                    <li>Basic automation</li>
+                    <li>Up to 500 users</li>
+                    <li>1 platform (TG or Discord)</li>
+                    <li>Standard support</li>
+                    <li>30-day updates</li>
                 </ul>
-                <a href="#order" class="cta">Get Started</a>
+                <a href="#order" class="cta">Order Now</a>
             </div>
             <div class="price-card featured">
-                <h3>Professional</h3>
-                <div class="price">$150<span>/bot</span></div>
+                <h3>⚡ Professional</h3>
+                <div class="price">$199</div>
                 <ul>
-                    <li>Advanced features</li>
+                    <li>Advanced automation</li>
+                    <li>Unlimited users</li>
                     <li>Both platforms</li>
                     <li>Custom integrations</li>
+                    <li>Priority support</li>
+                    <li>90-day updates</li>
                 </ul>
-                <a href="#order" class="cta">Get Started</a>
+                <a href="#order" class="cta">Most Popular</a>
             </div>
             <div class="price-card">
-                <h3>Enterprise</h3>
-                <div class="price">$300+<span>/bot</span></div>
+                <h3>🏢 Enterprise</h3>
+                <div class="price">$399+</div>
                 <ul>
                     <li>Full automation</li>
+                    <li>Custom development</li>
                     <li>API connections</li>
-                    <li>Priority support</li>
+                    <li>Dedicated support</li>
+                    <li>1-year updates</li>
+                    <li>SLA guarantee</li>
                 </ul>
                 <a href="#order" class="cta">Contact Us</a>
             </div>
         </div>
 
         <div class="form-section" id="order">
-            <h2>🚀 Get Started</h2>
+            <h2>🚀 Get Your Bot</h2>
             <form id="orderForm">
                 <input type="text" id="name" placeholder="Your Name" required>
                 <input type="email" id="email" placeholder="Your Email" required>
+                <input type="text" id="telegram" placeholder="Telegram Username (optional)">
                 <select id="platform" required>
                     <option value="">Select Platform</option>
                     <option value="telegram">Telegram</option>
                     <option value="discord">Discord</option>
-                    <option value="both">Both</option>
+                    <option value="both">Both Telegram & Discord</option>
                 </select>
-                <textarea id="requirements" placeholder="What should the bot do? (e.g., 'Auto-reply to customer questions', 'Send daily reminders to users')" required></textarea>
+                <textarea id="requirements" placeholder="What should the bot do? (e.g., 'Auto-reply to customer questions about pricing', 'Process orders and send confirmations', 'Broadcast daily tips to subscribers')" required></textarea>
                 <button type="submit">Submit Request</button>
             </form>
-            <div class="success" id="success">✅ Request received! We'll contact you within 24 hours.</div>
+            <div class="success" id="success">✅ Request received! We'll contact you within 24 hours to discuss your bot.</div>
         </div>
 
-        <div class="form-section" id="payment">
-            <h2>💳 Payment Options</h2>
-            <p style="color: #888; margin-bottom: 20px;">We accept crypto. Send payment to any of these addresses:</p>
-            
-            <div style="background: #0a0a0a; padding: 20px; border-radius: 10px; margin-bottom: 15px;">
-                <h3 style="color: #627eea;">ETH / USDT (ERC20)</h3>
-                <code style="color: #4ade80; word-break: break-all;">0xF215D7BD867671C687936d8a1241FE552691C40Bz</code>
-            </div>
-            
-            <div style="background: #0a0a0a; padding: 20px; border-radius: 10px; margin-bottom: 15px;">
-                <h3 style="color: #f7931a;">BTC</h3>
-                <code style="color: #4ade80; word-break: break-all;">bc1qsn3drwfxdtrgsvdv8t2pnxs09x9a6e5nhssx4p</code>
-            </div>
-            
-            <div style="background: #0a0a0a; padding: 20px; border-radius: 10px; margin-bottom: 15px;">
-                <h3 style="color: #14f195;">SOL</h3>
-                <code style="color: #4ade80; word-break: break-all;">Cp33yrZyArav9NKDW44pYtN6xfJYzpuGS32KRw6yvAqq</code>
-            </div>
-            
-            <div style="background: #0a0a0a; padding: 20px; border-radius: 10px; margin-bottom: 15px;">
-                <h3 style="color: #ff0013;">TRX / USDT (TRC20)</h3>
-                <code style="color: #4ade80; word-break: break-all;">TD7eqCP3BWP5BKiYoxYm3RusvcYfPP3bTC</code>
-            </div>
-
-            <p style="color: #666; font-size: 0.9rem; margin-top: 20px;">Send screenshot after payment to confirm.</p>
+        <div class="trust">
+            <p>💳 We accept: ETH, BTC, SOL, USDT, TRX</p>
+            <p>🔒 Escrow available for large projects</p>
         </div>
 
         <footer>
-            <p>🤖 Custom Bot Development</p>
-            <p>Powered by Alfred — Your AI Assistant</p>
+            <p>🤖 Custom Bot Development | Powered by AI</p>
         </footer>
     </div>
 
@@ -160,6 +162,7 @@
             const data = {
                 name: document.getElementById('name').value,
                 email: document.getElementById('email').value,
+                telegram: document.getElementById('telegram').value,
                 platform: document.getElementById('platform').value,
                 requirements: document.getElementById('requirements').value
             };
