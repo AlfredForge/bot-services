@@ -4,7 +4,7 @@
 
 **Title:**
 ```
-🤖 I Build Custom Discord Bots for Businesses - Automation Services
+🤖 BotForge - Custom Discord Bots for Businesses
 ```
 
 **Body:**
@@ -27,6 +27,7 @@ Pricing:
 
 Currently offering free consultations. DM me what you need!
 
+🌐 BotForge.io
 Accept: ETH, BTC, SOL, USDT, TRX
 ```
 
@@ -36,12 +37,12 @@ Accept: ETH, BTC, SOL, USDT, TRX
 
 **Title:**
 ```
-🤖 Built a Custom Bot Service - Turned My AI Assistant Into a Business
+🤖 Built BotForge - Custom Bot Service for Businesses
 ```
 
 **Body:**
 ```
-I built a custom bot development service using my AI assistant. We create Telegram & Discord bots for businesses.
+I built BotForge - a custom bot development service. We create Telegram & Discord bots for businesses.
 
 What it does:
 - Customer support automation
